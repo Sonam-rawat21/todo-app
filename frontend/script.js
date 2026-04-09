@@ -2,7 +2,7 @@ const API = "http://localhost:5000";
 
 let token = "";
 
-// 🔐 REGISTER
+
 async function register() {
   await fetch(`${API}/auth/register`, {
     method: "POST",
@@ -16,7 +16,7 @@ async function register() {
   alert("Registered!");
 }
 
-// 🔐 LOGIN
+
 async function login() {
   const res = await fetch(`${API}/auth/login`, {
     method: "POST",
@@ -34,7 +34,7 @@ async function login() {
   fetchTasks();
 }
 
-// 📥 FETCH TASKS
+
 async function fetchTasks() {
   if (!token) return;
 
@@ -86,7 +86,7 @@ async function fetchTasks() {
   document.getElementById("loading").innerText = "";
 }
 
-// ➕ ADD TASK
+
 async function addTask() {
   const input = document.getElementById("taskInput");
   const title = input.value;
@@ -106,7 +106,7 @@ async function addTask() {
   fetchTasks();
 }
 
-// ❌ DELETE
+
 async function deleteTask(id) {
   if (!confirm("Are you sure?")) return;
 
@@ -118,7 +118,7 @@ async function deleteTask(id) {
   fetchTasks();
 }
 
-// ✔ TOGGLE
+
 async function completeTask(id) {
   await fetch(`${API}/tasks/${id}`, {
     method: "PUT",
